@@ -1,0 +1,13 @@
+.vagrant/
+shared/
+*.env
+docker-compose.override.yml
+.idea/
+xibo-install.log
+*.sql
+
+
+.agents
+docs
+outputs
+CONTEXT.md

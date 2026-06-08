@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Xibo CMS CLI Controller Wrapper
+
+set -e
+
+# Resolve the actual source directory of this script, even if run through a symlink
+TARGET_FILE="${BASH_SOURCE[0]}"
+while [ -h "$TARGET_FILE" ]; do
+  TARGET_DIR="$(cd -P "$(dirname "$TARGET_FILE")" && pwd)"
+  TARGET_FILE="$(readlink "$TARGET_FILE")"
+  [[ $TARGET_FILE != /* ]] && TARGET_FILE="$TARGET_DIR/$TARGET_FILE"
+done
+SCRIPT_DIR="$(cd -P "$(dirname "$TARGET_FILE")" && pwd)"
+
+# Ensure proper utf-8 encoding for Python outputs
+export PYTHONIOENCODING=utf-8
+export PYTHONPATH="${SCRIPT_DIR}:${PYTHONPATH:-}"
+
+# Execute CLI entry point, forwarding all arguments
+exec python3 "${SCRIPT_DIR}/src/cli.py" "$@"
