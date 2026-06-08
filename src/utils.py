@@ -69,6 +69,12 @@ def log_step(msg):
     else:
         print(f"\n=== {msg} ===")
 
+def check_docker_permission_error(output_str):
+    """Checks for Docker socket permission issues and prints a helpful guide."""
+    if "permission denied" in output_str.lower() and "docker.sock" in output_str.lower():
+        log_warn("DOCKER SOCKET ACCESS DENIED: Your current shell session does not have permission to access Docker.")
+        log_warn("Please run 'newgrp docker' in your terminal, or log out and log back in, to apply group changes.")
+
 def run_command(cmd, cwd=None, shell=False, capture_output=False):
     """
     Executes a shell command. Logs all output to the installation log file in real-time.
@@ -96,6 +102,8 @@ def run_command(cmd, cwd=None, shell=False, capture_output=False):
         
         if result.returncode != 0:
             logging.error(f"Command failed with exit code {result.returncode}")
+            combined_output = (result.stdout or "") + "\n" + (result.stderr or "")
+            check_docker_permission_error(combined_output)
             raise subprocess.CalledProcessError(
                 result.returncode, cmd, output=result.stdout, stderr=result.stderr
             )
@@ -130,6 +138,7 @@ def run_command(cmd, cwd=None, shell=False, capture_output=False):
         else:
             print(f"Last 10 lines of command output:\n{err_snippet}", file=sys.stderr)
             
+        check_docker_permission_error("\n".join(output_lines))
         raise subprocess.CalledProcessError(
             p.returncode, cmd, output="\n".join(output_lines)
         )

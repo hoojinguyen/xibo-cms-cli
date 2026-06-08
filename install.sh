@@ -182,9 +182,20 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 chmod +x "${SCRIPT_DIR}/xibo"
 
+# Deploy CLI files to /opt/xibo on Linux so they are globally accessible
+if [ "$OS_TYPE" = "Linux" ]; then
+    echo -e "\n${YELLOW}Deploying CLI control files to /opt/xibo...${NC}"
+    mkdir -p /opt/xibo
+    cp -rf "${SCRIPT_DIR}/xibo" "${SCRIPT_DIR}/src" /opt/xibo/
+    chmod +x /opt/xibo/xibo
+    RUN_DIR="/opt/xibo"
+else
+    RUN_DIR="${SCRIPT_DIR}"
+fi
+
 # Invoke Python Installer
 echo -e "\n${YELLOW}[4/4] Invoking Xibo CLI Python Installer...${NC}"
-if "${SCRIPT_DIR}/xibo" install; then
+if "${RUN_DIR}/xibo" install; then
     XIBO_INSTALL="SUCCESS"
 else
     XIBO_INSTALL="FAILED"
