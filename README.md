@@ -11,22 +11,19 @@ The repository contains only the tool source code. It downloads the official Xib
 
 ## Installation
 
-To deploy the tool and download Xibo CMS:
+To clone the repository and run the installation, execute the following command on your target machine:
 
-1. Clone or copy this repository to your target machine.
-2. Run the bootstrap installation script:
+**On Ubuntu / Linux:**
+```bash
+git clone https://github.com/hoojinguyen/xibo-cms-cli.git && cd xibo-cms-cli && sudo ./install.sh
+```
 
-   **On Ubuntu / Linux:**
-   ```bash
-   sudo ./install.sh
-   ```
+**On macOS:**
+```bash
+git clone https://github.com/hoojinguyen/xibo-cms-cli.git && cd xibo-cms-cli && ./install.sh
+```
 
-   **On macOS:**
-   ```bash
-   ./install.sh
-   ```
-
-The script will verify system dependencies, download the official Xibo CMS release, apply ARM64 patches if running on an ARM-based processor, generate a secure random database password, and launch the container stack.
+The bootstrap script automatically verifies system dependencies, downloads the Xibo CMS release, applies ARM64 platform patches if necessary, generates a secure random database password, and launches the container stack.
 
 ## Usage
 
