@@ -5,6 +5,8 @@ docker-compose.override.yml
 .idea/
 xibo-install.log
 *.sql
+__pycache__/
+*.pyc
 
 
 .agents
